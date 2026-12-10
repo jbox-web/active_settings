@@ -19,7 +19,7 @@ Zeitwerk::Loader.for_gem.tap do |loader| # rubocop:disable Style/SymbolProc
   loader.setup
 end
 
-# rubocop:disable Metrics/ModuleLength
+# rubocop:disable-next Metrics/ModuleLength
 module ActiveSettings
   # ActiveSettings options
   mattr_accessor :fail_on_missing,  default: false
@@ -35,7 +35,7 @@ module ActiveSettings
   mattr_accessor :overwrite_arrays,      default: true
   mattr_accessor :keep_array_duplicates, default: true
 
-  # rubocop:disable Metrics/ClassLength
+  # rubocop:disable-next Metrics/ClassLength
   class << self
     def to_hash(config)
       traverse_config(config)
@@ -52,7 +52,7 @@ module ActiveSettings
     end
 
     # Recursively converts Hashes to Options (including Hashes inside Arrays)
-    # rubocop:disable Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/AbcSize
+    # rubocop:disable-next Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/AbcSize
     def from_hash(hash)
       settings = ActiveSettings::Config.new
 
@@ -76,7 +76,6 @@ module ActiveSettings
 
       settings
     end
-    # rubocop:enable Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/AbcSize
 
     def deep_merge_hash!(current, other)
       options = {
@@ -91,7 +90,7 @@ module ActiveSettings
 
     # Borrowed from [config gem](https://github.com/rubyconfig/config/blob/master/lib/config/options.rb)
     # See: https://github.com/rubyconfig/config/commit/351c819f75d53aa5621a226b5957c79ac82ded11
-    # rubocop:disable Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/AbcSize, Metrics/PerceivedComplexity, Metrics/BlockLength
+    # rubocop:disable-next Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/AbcSize, Metrics/PerceivedComplexity, Metrics/BlockLength
     def from_env(env)
       return {} unless ActiveSettings.use_env
       return {} if env.nil? || env.empty?
@@ -140,7 +139,6 @@ module ActiveSettings
 
       hash
     end
-    # rubocop:enable Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/AbcSize, Metrics/PerceivedComplexity, Metrics/BlockLength
 
     # NOTE: the file content is evaluated as ERB before being parsed as YAML,
     # so settings sources MUST be trusted (ERB executes arbitrary Ruby).
@@ -237,6 +235,4 @@ module ActiveSettings
     end
 
   end
-  # rubocop:enable Metrics/ClassLength
 end
-# rubocop:enable Metrics/ModuleLength

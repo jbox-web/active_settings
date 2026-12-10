@@ -215,11 +215,10 @@ RSpec.describe ActiveSettings::Base do
       end
 
       context 'when key dont exist and a block is given' do
-        # rubocop:disable Style/RedundantFetchBlock
+        # rubocop:disable-next Style/RedundantFetchBlock
         it 'yields block' do
           expect(instance.fetch(:path) { 'foo' }).to eq 'foo'
         end
-        # rubocop:enable Style/RedundantFetchBlock
       end
 
       context 'when key exists with a false value' do
@@ -743,9 +742,8 @@ RSpec.describe ActiveSettings::Base do
 
         # merge! rebuilds the config via to_raw_hash, which traverses the array
         # without evaluating the Proc.
-        # rubocop:disable Performance/RedundantMerge
+        # rubocop:disable-next Performance/RedundantMerge
         instance.merge!(other: 'x')
-        # rubocop:enable Performance/RedundantMerge
 
         expect(calls).to eq 0
         expect(instance.to_hash[:list]).to eq ['value']
