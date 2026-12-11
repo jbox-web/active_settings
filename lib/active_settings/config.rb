@@ -61,6 +61,7 @@ module ActiveSettings
     # Hashes stay mutable, which keeps the settings unshareable.
     #
     # Raises Ractor::Error when a value cannot be shared, a lazy Proc for one.
+    # Only available on engines that provide Ractor (not JRuby nor TruffleRuby).
     def make_shareable!
       Ractor.make_shareable(self)
     end
