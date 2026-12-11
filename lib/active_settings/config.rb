@@ -56,6 +56,16 @@ module ActiveSettings
     end
 
 
+    # Freezes the settings all the way down, leaf values included, so that any
+    # Ractor can read them. #freeze stops at the containers: Strings and raw
+    # Hashes stay mutable, which keeps the settings unshareable.
+    #
+    # Raises Ractor::Error when a value cannot be shared, a lazy Proc for one.
+    def make_shareable!
+      Ractor.make_shareable(self)
+    end
+
+
     # rubocop:disable-next Style/SoleNestedConditional
     def method_missing(method_name, *args)
       return super if method_name == :respond_to_missing?

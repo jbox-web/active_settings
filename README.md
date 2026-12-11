@@ -267,6 +267,11 @@ end
 `Settings.instance.freeze` deep-freezes the whole configuration, including nested `ActiveSettings::Config`
 objects and nested arrays.
 
+Leaf values (Strings, raw Hashes) stay mutable, so frozen settings are still not readable from a non-main
+Ractor. `Settings.instance.make_shareable!` freezes them all the way down and returns the settings, which any
+Ractor can then read (Ruby >= 4.0). It raises `Ractor::Error` when a value cannot be shared, a lazy `Proc` for
+one.
+
 
 ## Escape hatch: storing a raw hash
 

@@ -2,6 +2,7 @@
 
 ## 1.2.0 (unreleased)
 
+* Add `make_shareable!`, which freezes the settings all the way down so that a non-main Ractor can read them
 * Freeze `ActiveSettings::VERSION::STRING`, so that a non-main Ractor can read it
 * Bump required Ruby version to 3.2.0
 * Bump to ActiveSupport >= 7.0
